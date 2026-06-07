@@ -52,12 +52,9 @@ export const getCurrentUser = query({
 
         const user = await ctx.db.query("users")
             .withIndex("by_token", (q) =>
-                q.eq(q.field("tokenIdentifier"), identity.tokenIdentifier))
+                q.eq("tokenIdentifier", identity.tokenIdentifier))
             .unique();
 
-        if (!user) {
-            throw new Error("User not found");
-        }
-        return user;
+        return user ?? null;
     }
 })
