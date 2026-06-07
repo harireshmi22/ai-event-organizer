@@ -1,6 +1,5 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
-import { register } from "next/dist/next-devtools/userspace/pages/pages-dev-overlay-setup";
 
 export default defineSchema({
     users: defineTable({
