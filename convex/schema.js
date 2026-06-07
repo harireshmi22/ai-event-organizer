@@ -111,7 +111,7 @@ export default defineSchema({
         .index("by_slug", ["slug"])
         .searchIndex("search_title", { searchField: "title" }),
 
-
+    // Registrations
     registerations: defineTable({
         eventId: v.id("events"),
         attendeeName: v.string(),
