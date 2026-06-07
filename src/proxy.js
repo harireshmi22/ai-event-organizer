@@ -14,12 +14,11 @@ export default clerkMiddleware(async (auth, request) => {
   console.log("REQUEST URL:", request.url);
   console.log("Is Public Route?", isPublicRoute(request));
 
-  const userId = await auth();
+  const { userId, redirectToSignIn } = await auth();
 
   if (!userId && isProtectedRoute(request)) {
-    const { redirectToSignIn } = await auth();
 
-    return redirectToSignIn({ to: '/sign-in' });
+    return redirectToSignIn
   }
 
   if (!isPublicRoute(request)) {
